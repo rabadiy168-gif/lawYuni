@@ -836,8 +836,10 @@
     }
 
     let localData = loadLocal();
-    function saveLocal() { lsSet(LOCAL_KEY, JSON.stringify(localData)); updateBadges(); }
-
+async function saveLocal() {
+  lsSet(LOCAL_KEY, JSON.stringify(localData));
+  updateBadges();
+}
     function initIDB() {
       return new Promise((resolve) => {
         try {
