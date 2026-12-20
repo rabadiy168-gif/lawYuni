@@ -2567,3 +2567,14 @@ service cloud.firestore {
 
   const app = initializeApp(firebaseConfig);
 </script>
+import { getFirestore, collection, addDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+async function saveSummaryToFirestore(summaryData) {
+  try {
+    const db = getFirestore();
+    const docRef = await addDoc(collection(db, 'summaries'), summaryData);
+    console.log('Document written with ID: ', docRef.id);
+  } catch (e) {
+    console.error('Error adding document: ', e);
+  }
+}
