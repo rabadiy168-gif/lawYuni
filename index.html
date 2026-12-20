@@ -1,12 +1,4 @@
-const firebaseConfig = {
-  apiKey: "AIzaSyARI1ojFeCpk2SDwgFJcFhc-fJDtWFAheU",
-  authDomain: "law-yuni.firebaseapp.com",
-  projectId: "law-yuni",
-  storageBucket: "law-yuni.appspot.com",
-  messagingSenderId: "1016504241804",
-  appId: "1:1016504241804:web:4c1c1b8dd69ffbfae6121f",
-  measurementId: "G-7D7R87SJ74"
-};
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -2558,3 +2550,18 @@ service cloud.firestore {
   </script>
 </body>
 </html>
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyARI1ojFeCpk2SDwgFJcFhc-fJDtWFAheU",
+    authDomain: "law-yuni.firebaseapp.com",
+    projectId: "law-yuni",
+    storageBucket: "law-yuni.appspot.com",
+    messagingSenderId: "1016504241804",
+    appId: "1:1016504241804:web:4c1c1b8dd69ffbfae6121f",
+    measurementId: "G-7D7R87SJ74"
+  };
+
+  const app = initializeApp(firebaseConfig);
+</script>
