@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -15,9 +14,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* =====================================================================
-     * 1. DESIGN SYSTEM & THEME TOKENS (100% SELF-CONTAINED CSS)
-     * ===================================================================== */
     :root {
       --bg: #f4f6fa;
       --surface: #ffffff;
@@ -106,9 +102,6 @@
     a { color: inherit; text-decoration: none; }
     .hidden { display: none !important; }
 
-    /* =====================================================================
-     * 2. APP SHELL (DESKTOP RIGHT SIDEBAR + MOBILE BOTTOM BAR)
-     * ===================================================================== */
     .app-shell { display: flex; min-height: 100vh; width: 100%; }
 
     .sidebar {
@@ -212,7 +205,6 @@
       gap: 7px;
     }
 
-    /* Sticky Topbar */
     .topbar {
       position: sticky; top: 0; z-index: 35;
       height: var(--header-h);
@@ -264,7 +256,6 @@
       .main-container { padding: 22px 26px 40px; }
     }
 
-    /* Mobile Bottom Navigation (5 exact items) */
     .bottom-nav {
       position: fixed;
       bottom: 0; right: 0; left: 0;
@@ -290,9 +281,6 @@
     .bnav-btn.active { color: var(--primary); background: var(--primary-soft); font-weight: 800; }
     html.dark .bnav-btn.active { color: var(--gold-light); background: var(--gold-soft); }
 
-    /* =====================================================================
-     * 3. COMPONENTS (CARDS, BUTTONS, INPUTS, BADGES, BANNERS)
-     * ===================================================================== */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -359,7 +347,6 @@
     .field-label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
     .field-group { margin-bottom: 12px; }
 
-    /* Announcement Banner */
     .live-banner {
       border-radius: 14px; padding: 11px 14px; margin-bottom: 14px;
       display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700;
@@ -369,7 +356,6 @@
     .live-banner.urgent { background: var(--rose-soft); color: var(--rose); border-color: rgba(190, 18, 60, 0.25); }
     .live-banner.success { background: var(--emerald-soft); color: var(--emerald); border-color: rgba(15, 118, 110, 0.25); }
 
-    /* Grids */
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
     @media (min-width: 700px) { .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -460,9 +446,6 @@
 
     .row-actions { display: flex; align-items: center; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); flex-wrap: wrap; }
 
-    /* =====================================================================
-     * 4. VISUAL PREREQUISITE TREE
-     * ===================================================================== */
     .tree-track-box {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius-xl); padding: 15px; margin-bottom: 14px;
@@ -504,9 +487,6 @@
       padding: 2px 9px; border-radius: 999px; margin: 4px 0;
     }
 
-    /* =====================================================================
-     * 5. TIMER, DROPZONE, STAGING, GPA, CODE BOX
-     * ===================================================================== */
     .timer-svg-wrap { position: relative; width: 210px; height: 210px; margin: 0 auto; }
     .timer-svg-wrap svg { transform: rotate(-90deg); width: 210px; height: 210px; }
     .timer-center {
@@ -556,9 +536,6 @@
     .rating-bar-track { flex: 1; height: 7px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
     .rating-bar-fill { height: 100%; border-radius: 999px; background: var(--gold); }
 
-    /* =====================================================================
-     * 6. MODAL, LIGHTBOX VIEWER, TOAST
-     * ===================================================================== */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 60;
       background: rgba(8, 15, 29, 0.62); backdrop-filter: blur(4px);
@@ -598,7 +575,6 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- DESKTOP RIGHT SIDEBAR -->
     <aside class="sidebar" aria-label="القائمة الجانبية">
       <button type="button" class="brand-box" data-nav="home">
         <div class="brand-icon">
@@ -623,7 +599,6 @@
       </div>
     </aside>
 
-    <!-- MAIN CONTENT -->
     <div class="main-area">
       <header class="topbar">
         <div class="topbar-right">
@@ -676,10 +651,8 @@
     </div>
   </div>
 
-  <!-- MOBILE BOTTOM NAV (5 CLEAN ITEMS) -->
   <nav class="bottom-nav" aria-label="التنقل السفلي" id="bottom-nav"></nav>
 
-  <!-- MODAL -->
   <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-panel">
       <div class="modal-head">
@@ -692,10 +665,8 @@
     </div>
   </div>
 
-  <!-- FULLSCREEN FILE & DRIVE VIEWER -->
   <div id="viewer-root"></div>
 
-  <!-- TOAST -->
   <div class="toast-wrap">
     <div id="toast-box" class="toast-box hidden">
       <span class="toast-dot"></span>
@@ -710,7 +681,6 @@
     import {
       getAuth,
       signInAnonymously,
-      signInWithCustomToken,
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
       signOut,
@@ -727,9 +697,16 @@
       onSnapshot
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    /* =====================================================================
-     * 1. CONSTANTS, TRACKS & EXACT 40 UNIQUE COURSES
-     * ===================================================================== */
+    const firebaseConfig = {
+      apiKey: "AIzaSyARI1ojFeCpk2SDwgFJcFhc-fJDtWFAheU",
+      authDomain: "law-yuni.firebaseapp.com",
+      projectId: "law-yuni",
+      storageBucket: "law-yuni.appspot.com",
+      messagingSenderId: "1016504241804",
+      appId: "1:1016504241804:web:4c1c1b8dd69ffbfae6121f",
+      measurementId: "G-7D7R87SJ74"
+    };
+
     const LOCAL_KEY = 'sanad_huqooq_local_v4';
     const THEME_KEY = 'sanad_huqooq_theme_v4';
     const IDB_NAME = 'sanad_huqooq_files_db';
@@ -745,7 +722,6 @@
       { id: 'sharia',         name: 'مواد كلية الشريعة', short: 'الشريعة',  badge: 'badge-gold',    dot: '#B48A2C' },
     ];
 
-    // EXACT 40 UNIQUE COURSES (LAW 111 shared between criminal & civil — counted ONCE)
     const COURSES = [
       { code: 'LAW 111', name: 'مدخل',             tracks: ['criminal', 'civil'], primaryTrack: 'civil',          prereqs: [] },
       { code: 'LAW 141', name: 'عقوبات',           tracks: ['criminal'],          primaryTrack: 'criminal',       prereqs: ['LAW 111'] },
@@ -753,13 +729,11 @@
       { code: 'LAW 343', name: 'أموال',            tracks: ['criminal'],          primaryTrack: 'criminal',       prereqs: ['LAW 141'] },
       { code: 'LAW 445', name: 'تكنو',             tracks: ['criminal'],          primaryTrack: 'criminal',       prereqs: ['LAW 343'] },
       { code: 'LAW 446', name: 'جزائية',           tracks: ['criminal', 'civil'], primaryTrack: 'criminal',       prereqs: ['LAW 242', 'LAW 343'] },
-
       { code: 'LAW 161', name: 'إداري',            tracks: ['admin'],             primaryTrack: 'admin',          prereqs: [] },
       { code: 'LAW 262', name: 'تشريعات',          tracks: ['admin'],             primaryTrack: 'admin',          prereqs: ['LAW 161'] },
       { code: 'LAW 363', name: 'قضاء',             tracks: ['admin'],             primaryTrack: 'admin',          prereqs: ['LAW 262'] },
       { code: 'LAW 263', name: 'وظيفة',            tracks: ['admin'],             primaryTrack: 'admin',          prereqs: ['LAW 161'] },
       { code: 'LAW 271', name: 'مالية',            tracks: ['admin'],             primaryTrack: 'admin',          prereqs: ['LAW 161'] },
-
       { code: 'LAW 190', name: 'دراسات',           tracks: ['civil'],             primaryTrack: 'civil',          prereqs: ['LAW 111'] },
       { code: 'LAW 112', name: 'مصادر',            tracks: ['civil'],             primaryTrack: 'civil',          prereqs: ['LAW 111'] },
       { code: 'LAW 213', name: 'أحكام',            tracks: ['civil'],             primaryTrack: 'civil',          prereqs: ['LAW 112'] },
@@ -776,20 +750,16 @@
       { code: 'LAW 486', name: 'بينات',            tracks: ['civil'],             primaryTrack: 'civil',          prereqs: ['LAW 420'] },
       { code: 'LAW 429', name: 'تحكيم',            tracks: ['civil'],             primaryTrack: 'civil',          prereqs: ['LAW 420'] },
       { code: 'LAW 490', name: 'تطبيقات',          tracks: ['civil'],             primaryTrack: 'civil',          prereqs: ['LAW 420', 'LAW 446'] },
-
       { code: 'LAW 151', name: 'نظم',              tracks: ['constitutional'],    primaryTrack: 'constitutional', prereqs: [] },
       { code: 'LAW 252', name: 'نظام',             tracks: ['constitutional'],    primaryTrack: 'constitutional', prereqs: ['LAW 151'] },
       { code: 'LAW 353', name: 'الحقوق والحريات',  tracks: ['constitutional'],    primaryTrack: 'constitutional', prereqs: ['LAW 252'] },
-
       { code: 'LAW 121', name: 'تجاري',            tracks: ['commercial'],        primaryTrack: 'commercial',     prereqs: [] },
       { code: 'LAW 222', name: 'شركات',            tracks: ['commercial'],        primaryTrack: 'commercial',     prereqs: ['LAW 121'] },
       { code: 'LAW 425', name: 'تجارة',            tracks: ['commercial'],        primaryTrack: 'commercial',     prereqs: ['LAW 222'] },
       { code: 'LAW 323', name: 'أوراق',            tracks: ['commercial'],        primaryTrack: 'commercial',     prereqs: ['LAW 121'] },
-
       { code: 'LAW 131', name: 'دولي 1',           tracks: ['international'],     primaryTrack: 'international',  prereqs: [] },
       { code: 'LAW 232', name: 'دولي 2',           tracks: ['international'],     primaryTrack: 'international',  prereqs: ['LAW 131'] },
       { code: 'LAW 333', name: 'دولي إنساني',      tracks: ['international'],     primaryTrack: 'international',  prereqs: ['LAW 232'] },
-
       { code: 'FQH 211', name: 'فقه أحوال',        tracks: ['sharia'],            primaryTrack: 'sharia',         prereqs: [] },
       { code: 'FQH 311', name: 'تركات',            tracks: ['sharia'],            primaryTrack: 'sharia',         prereqs: [] },
       { code: 'FQH 231', name: 'أصول فقه',         tracks: ['sharia'],            primaryTrack: 'sharia',         prereqs: [] },
@@ -802,31 +772,17 @@
     const getTrack = (id) => TRACK_MAP[id] || TRACKS[0];
     const getUnlocks = (code) => COURSES.filter((c) => c.prereqs.includes(code));
 
-    /* =====================================================================
-     * 2. SAFE LOCAL STORAGE & INDEXEDDB (PDF + MULTI-PAGE IMAGES)
-     * ===================================================================== */
     const memStore = {};
     const memFiles = new Map();
     let idbReady = false;
     let idb = null;
 
-    function lsGet(k) {
-      try { return window.localStorage.getItem(k); } catch (e) { return memStore[k] || null; }
-    }
-    function lsSet(k, v) {
-      try { window.localStorage.setItem(k, v); } catch (e) { memStore[k] = String(v); }
-    }
+    function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return memStore[k] || null; } }
+    function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { memStore[k] = String(v); } }
 
     function createEmptyLocal() {
-      return {
-        completedCourses: [],
-        bookmarks: [],
-        tasks: [],
-        localSummaries: [],
-        localExams: [],
-      };
+      return { completedCourses: [], bookmarks: [], tasks: [], localSummaries: [], localExams: [] };
     }
-
     function loadLocal() {
       try {
         const raw = lsGet(LOCAL_KEY);
@@ -836,10 +792,8 @@
     }
 
     let localData = loadLocal();
-async function saveLocal() {
-  lsSet(LOCAL_KEY, JSON.stringify(localData));
-  updateBadges();
-}
+    function saveLocal() { lsSet(LOCAL_KEY, JSON.stringify(localData)); updateBadges(); }
+
     function initIDB() {
       return new Promise((resolve) => {
         try {
@@ -920,13 +874,9 @@ async function saveLocal() {
       });
     }
 
-    /* =====================================================================
-     * 3. FIREBASE (STRICT PATHS + AUTH BEFORE QUERIES + GRACEFUL FALLBACK)
-     * ===================================================================== */
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+    const appId = 'law-yuni-app';
     let fb = { ready: false, db: null, auth: null, user: null, isAdmin: false, error: null };
 
-    // Shared real-time collections (start completely empty)
     let sharedData = {
       summaries: [],
       exams: [],
@@ -935,22 +885,12 @@ async function saveLocal() {
     };
 
     const unsubs = [];
-
-    function colRef(name) {
-      return collection(fb.db, 'artifacts', appId, 'public', 'data', name);
-    }
-    function docRef(name, id) {
-      return doc(fb.db, 'artifacts', appId, 'public', 'data', name, id);
-    }
-
-    function detachListeners() {
-      while (unsubs.length > 0) {
-        try { unsubs.pop()(); } catch (e) {}
-      }
-    }
+    function colRef(name) { return collection(fb.db, 'artifacts', appId, 'public', 'data', name); }
+    function docRef(name, id) { return doc(fb.db, 'artifacts', appId, 'public', 'data', name, id); }
+    function detachListeners() { while (unsubs.length > 0) { try { unsubs.pop()(); } catch (e) {} } }
 
     function attachListeners() {
-      if (!fb.ready || !fb.db || !fb.user) return;
+      if (!fb.ready || !fb.db) return;
       detachListeners();
 
       unsubs.push(onSnapshot(colRef('summaries'), (snap) => {
@@ -979,31 +919,25 @@ async function saveLocal() {
 
     async function initFirebase() {
       try {
-        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-          fb.ready = false;
-          render();
-          return;
-        }
-        const config = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
-        const app = initializeApp(config);
+        const app = initializeApp(firebaseConfig);
         fb.db = getFirestore(app);
         fb.auth = getAuth(app);
+        fb.ready = true;
 
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(fb.auth, __initial_auth_token);
-        } else {
+        try {
           await signInAnonymously(fb.auth);
+        } catch (e) {
+          console.warn('Anonymous auth skipped or disabled:', e);
         }
 
         fb.user = fb.auth.currentUser;
         fb.isAdmin = !!(fb.user && !fb.user.isAnonymous && fb.user.email);
-        fb.ready = true;
         attachListeners();
 
         onAuthStateChanged(fb.auth, (user) => {
           fb.user = user;
           fb.isAdmin = !!(user && !user.isAnonymous && user.email);
-          if (user) attachListeners();
+          attachListeners();
           render();
         });
       } catch (err) {
@@ -1015,11 +949,15 @@ async function saveLocal() {
     }
 
     async function cloudAdd(colName, payload) {
-      if (fb.ready && fb.db && fb.user) {
-        const ref = await addDoc(colRef(colName), payload);
-        return { id: ref.id, cloud: true };
+      if (fb.ready && fb.db) {
+        try {
+          const ref = await addDoc(colRef(colName), payload);
+          return { id: ref.id, cloud: true };
+        } catch (err) {
+          console.error('Firestore write error:', err);
+          showToast('خطأ في الاتصال بقاعدة البيانات، تم الحفظ محلياً مؤقتاً');
+        }
       }
-      // Graceful local fallback
       const id = uid(colName);
       sharedData[colName].unshift({ id, ...payload, _source: 'local-fallback' });
       render();
@@ -1027,7 +965,7 @@ async function saveLocal() {
     }
 
     async function cloudUpdate(colName, id, patch) {
-      if (fb.ready && fb.db && fb.user) {
+      if (fb.ready && fb.db) {
         await updateDoc(docRef(colName, id), patch);
       } else {
         const item = sharedData[colName].find((x) => x.id === id);
@@ -1037,7 +975,7 @@ async function saveLocal() {
     }
 
     async function cloudDelete(colName, id) {
-      if (fb.ready && fb.db && fb.user) {
+      if (fb.ready && fb.db) {
         await deleteDoc(docRef(colName, id));
       } else {
         sharedData[colName] = sharedData[colName].filter((x) => x.id !== id);
@@ -1046,7 +984,7 @@ async function saveLocal() {
     }
 
     async function cloudSaveBanner(bannerObj) {
-      if (fb.ready && fb.db && fb.user) {
+      if (fb.ready && fb.db) {
         await setDoc(docRef('settings', 'banner'), bannerObj);
       } else {
         sharedData.banner = bannerObj;
@@ -1054,38 +992,29 @@ async function saveLocal() {
       }
     }
 
-    /* =====================================================================
-     * 4. UI STATE
-     * ===================================================================== */
     const state = {
-      view: 'home', // home | courses | courseDetail | summaries | exams | reviews | tools | bookmarks | contribute | admin
+      view: 'home',
       history: [],
       selectedCourseCode: null,
       courseTab: 'summaries',
-      coursesMode: 'tree', // tree | list
+      coursesMode: 'tree',
       treeTrack: 'all',
       listTrack: 'all',
       listSearch: '',
       globalSearch: '',
-
       sumSearch: '', sumTrack: 'all', sumCourse: 'all',
       exSearch: '', exTrack: 'all', exCourse: 'all', exType: 'all', exYear: '',
       revSearch: '', revCourse: 'all',
-
-      toolsTab: 'timer', // timer | gpa | tasks | backup
+      toolsTab: 'timer',
       bmTab: 'summaries',
-      contribTab: 'summary', // summary | exam | review
-      adminTab: 'pending-reviews', // pending-reviews | pending-summaries | pending-exams | manage | banner | setup
-
-      // Study timer: default 50 min, ONLY 50 / 10 / 25 presets
+      contribTab: 'summary',
+      adminTab: 'pending-reviews',
       timerMode: 'study',
       timerDuration: 3000,
       timerLeft: 3000,
       timerRunning: false,
       timerAutoBreak: true,
       timerFinished: false,
-
-      // GPA
       gpaPrev: '',
       gpaPrevCredits: '',
       gpaRows: [
@@ -1093,12 +1022,8 @@ async function saveLocal() {
         { name: '', credits: '3', grade: '' },
         { name: '', credits: '3', grade: '' },
       ],
-
-      // Staging for local file uploads
       sumFiles: [],
       exFiles: [],
-
-      // Viewer
       viewer: { open: false, title: '', subtitle: '', items: [], idx: 0, zoom: 1, rotation: 0 },
     };
 
@@ -1106,9 +1031,6 @@ async function saveLocal() {
     let activeViewerUrls = [];
     const thumbCache = new Map();
 
-    /* =====================================================================
-     * 5. HELPERS (DRIVE PARSER, ESCAPE, TOAST, BEEP, THEME)
-     * ===================================================================== */
     function esc(s) {
       return String(s == null ? '' : s)
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -1125,7 +1047,6 @@ async function saveLocal() {
       const m = Math.floor(sec / 60), s = sec % 60;
       return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
     }
-
     function parseDriveId(url) {
       if (!url) return '';
       const s = String(url);
@@ -1184,15 +1105,8 @@ async function saveLocal() {
       } catch (e) {}
     }
 
-    function initTheme() {
-      if (lsGet(THEME_KEY) === 'dark') document.documentElement.classList.add('dark');
-      syncThemeUI();
-    }
-    function toggleTheme() {
-      const dark = document.documentElement.classList.toggle('dark');
-      lsSet(THEME_KEY, dark ? 'dark' : 'light');
-      syncThemeUI();
-    }
+    function initTheme() { if (lsGet(THEME_KEY) === 'dark') document.documentElement.classList.add('dark'); syncThemeUI(); }
+    function toggleTheme() { const dark = document.documentElement.classList.toggle('dark'); lsSet(THEME_KEY, dark ? 'dark' : 'light'); syncThemeUI(); }
     function syncThemeUI() {
       const dark = document.documentElement.classList.contains('dark');
       document.getElementById('theme-icon-moon')?.classList.toggle('hidden', dark);
@@ -1204,13 +1118,8 @@ async function saveLocal() {
     function copyText(text) {
       try {
         const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
         showToast('تم النسخ بنجاح');
       } catch (e) { showToast('تعذر النسخ'); }
     }
@@ -1230,16 +1139,13 @@ async function saveLocal() {
       return html;
     }
 
-    function isBookmarked(kind, id) {
-      return localData.bookmarks.some((b) => b.kind === kind && b.id === id);
-    }
+    function isBookmarked(kind, id) { return localData.bookmarks.some((b) => b.kind === kind && b.id === id); }
     function toggleBookmark(kind, id) {
       const i = localData.bookmarks.findIndex((b) => b.kind === kind && b.id === id);
       if (i === -1) { localData.bookmarks.unshift({ kind, id }); showToast('تمت الإضافة إلى المحفوظات'); }
       else { localData.bookmarks.splice(i, 1); showToast('تمت الإزالة من المحفوظات'); }
       saveLocal(); render();
     }
-
     function toggleCompleted(code) {
       const i = localData.completedCourses.indexOf(code);
       if (i === -1) { localData.completedCourses.push(code); showToast(`تم إنجاز ${COURSE_MAP[code]?.name || code}`); }
@@ -1247,17 +1153,14 @@ async function saveLocal() {
       saveLocal(); render();
     }
 
-    // Combined approved + local lists
     function getPublishedSummaries() {
-      const cloud = sharedData.summaries.filter((s) => s.status === 'approved');
-      return [...cloud, ...localData.localSummaries];
+      return [...sharedData.summaries, ...localData.localSummaries];
     }
     function getPublishedExams() {
-      const cloud = sharedData.exams.filter((e) => e.status === 'approved');
-      return [...cloud, ...localData.localExams];
+      return [...sharedData.exams, ...localData.localExams];
     }
     function getPublishedReviews() {
-      return sharedData.reviews.filter((r) => r.status === 'approved');
+      return sharedData.reviews;
     }
     function getPendingCounts() {
       const r = sharedData.reviews.filter((x) => x.status === 'pending').length;
@@ -1266,9 +1169,6 @@ async function saveLocal() {
       return { r, s, e, total: r + s + e };
     }
 
-    /* =====================================================================
-     * 6. ICONS & NAVIGATION
-     * ===================================================================== */
     const ICONS = {
       home: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline>',
       courses: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>',
@@ -1345,9 +1245,6 @@ async function saveLocal() {
     function openCourse(code) { if (!COURSE_MAP[code]) return; state.courseTab = 'summaries'; navigate('courseDetail', { courseCode: code }); }
     function goBack() { state.view = state.history.pop() || 'home'; window.scrollTo({ top: 0, behavior: 'smooth' }); render(); }
 
-    /* =====================================================================
-     * 7. MODALS
-     * ===================================================================== */
     function openModal(title, html) {
       document.getElementById('modal-title').textContent = title;
       document.getElementById('modal-body').innerHTML = html;
@@ -1395,9 +1292,6 @@ async function saveLocal() {
       `);
     }
 
-    /* =====================================================================
-     * 8. EMPTY STATE & REUSABLE CARDS
-     * ===================================================================== */
     function emptyHTML(icon, title, sub, btnLabel, btnAct) {
       return `
         <div class="empty-state">
@@ -1493,9 +1387,6 @@ async function saveLocal() {
       });
     }
 
-    /* =====================================================================
-     * 9. VIEW: HOME
-     * ===================================================================== */
     function renderHome() {
       const done = localData.completedCourses.length;
       const sums = getPublishedSummaries();
@@ -1505,9 +1396,7 @@ async function saveLocal() {
 
       let bannerHTML = '';
       if (sharedData.banner && sharedData.banner.active && sharedData.banner.text) {
-        bannerHTML = `<div class="live-banner ${esc(sharedData.banner.type || 'info')}">
-          <span>${esc(sharedData.banner.text)}</span>
-        </div>`;
+        bannerHTML = `<div class="live-banner ${esc(sharedData.banner.type || 'info')}"><span>${esc(sharedData.banner.text)}</span></div>`;
       }
 
       let searchHTML = '';
@@ -1548,8 +1437,7 @@ async function saveLocal() {
         </section>
 
         <section style="margin-bottom:14px;">
-          <input id="global-search-input" type="search" class="input" style="height:46px;padding:0 15px;" value="${esc(state.globalSearch)}"
-            placeholder="ابحث باسم المادة أو رمزها (مثال: LAW 323 أو مدنية) أو الملخصات..." />
+          <input id="global-search-input" type="search" class="input" style="height:46px;padding:0 15px;" value="${esc(state.globalSearch)}" placeholder="ابحث باسم المادة أو رمزها (مثال: LAW 323 أو مدنية) أو الملخصات..." />
           ${searchHTML}
         </section>
 
@@ -1568,15 +1456,12 @@ async function saveLocal() {
           <button type="button" class="hub-card" data-nav="courses"><div class="hub-top"><div class="hub-icon" style="background:var(--primary-soft);color:var(--primary);">${svg('courses', 20)}</div><span class="badge badge-muted">${done}/40</span></div><div><div class="hub-title">المواد والخطة</div><div class="hub-desc">شجرة المتطلبات التفاعلية و7 مسارات</div></div></button>
           <button type="button" class="hub-card" data-nav="tools"><div class="hub-top"><div class="hub-icon" style="background:var(--purple-soft);color:var(--purple);">${svg('tools', 20)}</div><span class="badge badge-gold">50/10</span></div><div><div class="hub-title">أدوات الدراسة</div><div class="hub-desc">مؤقت الدراسة، حاسبة المعدل، المهام، النسخ</div></div></button>
           <button type="button" class="hub-card" data-nav="bookmarks"><div class="hub-top"><div class="hub-icon" style="background:var(--cyan-soft);color:var(--cyan);">${svg('bookmarks', 20)}</div><span class="badge badge-muted">${localData.bookmarks.length}</span></div><div><div class="hub-title">المحفوظات</div><div class="hub-desc">وصول سريع لملخصاتك وأسئلتك المحفوظة</div></div></button>
-          <button type="button" class="hub-card" data-nav="contribute"><div class="hub-top"><div class="hub-icon" style="background:var(--gold-soft);color:var(--gold);">${svg('contribute', 20)}</div><span class="badge badge-gold">مباشر</span></div><div><div class="hub-title">ساهم بمشاركة</div><div class="hub-desc">أرسل ملخصاً أو سنوات أو رأياً للمراجعة والنشر</div></div></button>
+          <button type="button" class="hub-card" data-nav="contribute"><div class="hub-top"><div class="hub-icon" style="background:var(--gold-soft);color:var(--gold);">${svg('contribute', 20)}</div><span class="badge badge-gold">مباشر</span></div><div><div class="hub-title">ساهم بمشاركة</div><div class="hub-desc">أضف ملخصاً أو سنوات أو رأياً ويُنشر فوراً</div></div></button>
           <button type="button" class="hub-card" data-action="open-install"><div class="hub-top"><div class="hub-icon" style="background:var(--surface-3);color:var(--text);">${svg('home', 20)}</div><span class="badge badge-emerald">PWA</span></div><div><div class="hub-title">تثبيت التطبيق</div><div class="hub-desc">خطوات الإضافة للشاشة الرئيسية على آيفون وأندرويد</div></div></button>
         </section>
       `;
     }
 
-    /* =====================================================================
-     * 10. VIEW: COURSES & VISUAL TREE (40 COURSES)
-     * ===================================================================== */
     function treeNode(code, opts = {}) {
       const c = COURSE_MAP[code];
       if (!c) return '';
@@ -1610,7 +1495,6 @@ async function saveLocal() {
       } else {
         body = `<div class="tree-canvas"><div class="tree-row">${treeNode('FQH 211')}${treeNode('FQH 311')}${treeNode('FQH 231')}</div></div>`;
       }
-
       const list = COURSES.filter((c) => c.tracks.includes(trackId));
       const done = list.filter((c) => localData.completedCourses.includes(c.code)).length;
       return `<div class="tree-track-box"><div class="tree-track-head"><div class="tree-track-title"><span class="track-dot" style="background:${t.dot};"></span><span>${esc(t.name)}</span></div><span class="badge ${t.badge}">${done}/${list.length}</span></div>${body}</div>`;
@@ -1676,9 +1560,6 @@ async function saveLocal() {
       `;
     }
 
-    /* =====================================================================
-     * 11. VIEWS: SUMMARIES, EXAMS, REVIEWS
-     * ===================================================================== */
     function renderSummaries() {
       const all = getPublishedSummaries();
       const q = state.sumSearch.trim().toLowerCase();
@@ -1759,9 +1640,6 @@ async function saveLocal() {
       `;
     }
 
-    /* =====================================================================
-     * 12. ADD MODALS (SUMMARY, EXAM, REVIEW) + LOCAL FILE STAGING
-     * ===================================================================== */
     function renderStaging(arr, containerId) {
       const box = document.getElementById(containerId);
       if (!box) return;
@@ -1798,7 +1676,7 @@ async function saveLocal() {
       clearStagingArr(state.sumFiles); state.sumFiles = [];
       let tab = 'drive';
       openModal('إضافة ملخص', `
-        ${fb.isAdmin ? `<div class="info-box emerald">بصفتك المشرف، سيُنشر الملخص مباشرة لجميع الطلاب.</div>` : `<div class="info-box amber">مشاركات Drive والنصوص تُرسل للمراجعة قبل ظهورها لجميع الطلاب. أما الملفات المحلية فتُحفظ على جهازك فقط.</div>`}
+        <div class="info-box emerald">سيُنشر الملخص مباشرة لجميع الطلاب بدون انتظار موافقة.</div>
         <form id="m-sum-form">
           <div class="field-group"><label class="field-label">المادة *</label><select id="ms-course" class="select" required>${courseOptionsHTML(pre)}</select></div>
           <div class="field-group"><label class="field-label">عنوان الملخص *</label><input id="ms-title" type="text" class="input" required placeholder="مثال: ملخص مصادر الالتزام" /></div>
@@ -1815,7 +1693,7 @@ async function saveLocal() {
             <div id="ms-stage"></div>
           </div>
           <div class="field-group"><label class="field-label">وصف مختصر (اختياري)</label><textarea id="ms-desc" class="textarea" rows="2"></textarea></div>
-          <button type="submit" class="btn btn-primary btn-block">${fb.isAdmin ? 'نشر مباشر للطلاب' : 'حفظ /  نشر مباشر  '}</button>
+          <button type="submit" class="btn btn-primary btn-block">نشر مباشر للطلاب</button>
         </form>
       `);
       document.querySelectorAll('[data-ms-tab]').forEach((b) => b.addEventListener('click', () => {
@@ -1850,10 +1728,9 @@ async function saveLocal() {
         const contentText = document.getElementById('ms-text').value.trim();
         if (tab === 'drive' && !url) { showToast('يرجى إدخال رابط Google Drive'); return; }
         if (tab === 'text' && !contentText) { showToast('يرجى كتابة نص الملخص'); return; }
-        const status = fb.isAdmin ? 'approved' : 'pending';
-        await cloudAdd('summaries', { courseCode, title, professor, uploaderName, description, type: tab === 'drive' ? (parseDriveId(url) ? 'drive' : 'link') : 'text', url: tab === 'drive' ? url : '', driveFileId: tab === 'drive' ? parseDriveId(url) : '', contentText: tab === 'text' ? contentText : '', status, createdAt: new Date().toISOString() });
+        await cloudAdd('summaries', { courseCode, title, professor, uploaderName, description, type: tab === 'drive' ? (parseDriveId(url) ? 'drive' : 'link') : 'text', url: tab === 'drive' ? url : '', driveFileId: tab === 'drive' ? parseDriveId(url) : '', contentText: tab === 'text' ? contentText : '', status: 'approved', createdAt: new Date().toISOString() });
         closeModal();
-        showToast(fb.isAdmin ? 'تم نشر الملخص لجميع الطلاب' : 'تم إرسال مشاركتك! ستظهر لجميع الطلاب بعد موافقة المشرف.');
+        showToast('تم نشر الملخص لجميع الطلاب بنجاح!');
       });
     }
 
@@ -1861,6 +1738,7 @@ async function saveLocal() {
       clearStagingArr(state.exFiles); state.exFiles = [];
       let tab = 'drive';
       openModal('إضافة سؤال سنوات', `
+        <div class="info-box emerald">سيُنشر نموذج السنوات مباشرة لجميع الطلاب بدون انتظار موافقة.</div>
         <form id="m-ex-form">
           <div class="field-group"><label class="field-label">المادة *</label><select id="me-course" class="select" required>${courseOptionsHTML(pre)}</select></div>
           <div class="field-group"><label class="field-label">عنوان النموذج (اختياري)</label><input id="me-title" type="text" class="input" placeholder="مثال: فاينل نموذج أ" /></div>
@@ -1879,7 +1757,7 @@ async function saveLocal() {
             <div id="me-stage"></div>
           </div>
           <div class="field-group"><label class="field-label">الدكتور (اختياري)</label><input id="me-prof" type="text" class="input" /></div>
-          <button type="submit" class="btn btn-primary btn-block">${fb.isAdmin ? 'نشر مباشر' : 'حفظ / إرسال للمراجعة'}</button>
+          <button type="submit" class="btn btn-primary btn-block">نشر مباشر للطلاب</button>
         </form>
       `);
       document.querySelectorAll('[data-me-tab]').forEach((b) => b.addEventListener('click', () => {
@@ -1912,16 +1790,15 @@ async function saveLocal() {
         }
         const url = document.getElementById('me-url').value.trim();
         if (!url) { showToast('يرجى إدخال رابط Google Drive'); return; }
-        const status = fb.isAdmin ? 'approved' : 'pending';
-        await cloudAdd('exams', { courseCode, title, examType, year, semester, professor, url, driveFileId: parseDriveId(url), status, createdAt: new Date().toISOString() });
+        await cloudAdd('exams', { courseCode, title, examType, year, semester, professor, url, driveFileId: parseDriveId(url), status: 'approved', createdAt: new Date().toISOString() });
         closeModal();
-        showToast(fb.isAdmin ? 'تم نشر النموذج للجميع' : 'تم إرسال مشاركتك! ستظهر لجميع الطلاب بعد موافقة المشرف.');
+        showToast('تم نشر النموذج للجميع بنجاح!');
       });
     }
 
     function openAddReviewModal(pre = '') {
       openModal('إضافة رأي عن دكتور', `
-        ${fb.isAdmin ? `<div class="info-box emerald">بصفتك المشرف، سيُنشر التقييم مباشرة.</div>` : `<div class="info-box amber">تظهر التقييمات لجميع الطلاب بعد موافقة المشرف.</div>`}
+        <div class="info-box emerald">سيُنشر التقييم مباشرة لجميع الطلاب.</div>
         <form id="m-rev-form">
           <div class="field-group"><label class="field-label">اسم الدكتور *</label><input id="mr-name" type="text" class="input" required /></div>
           <div class="field-group"><label class="field-label">المادة *</label><select id="mr-course" class="select" required>${courseOptionsHTML(pre)}</select></div>
@@ -1931,7 +1808,7 @@ async function saveLocal() {
             <div><label class="field-label">المرونة (1-5)</label><select id="mr-f" class="select">${[5,4,3,2,1].map((n) => `<option value="${n}">${n}</option>`).join('')}</select></div>
           </div>
           <div class="field-group"><label class="field-label">تعليقك ورأيك</label><textarea id="mr-comment" class="textarea" rows="3" placeholder="اكتب رأيك بموضوعية..."></textarea></div>
-          <button type="submit" class="btn btn-primary btn-block">${fb.isAdmin ? 'نشر التقييم' : 'إرسال للمراجعة'}</button>
+          <button type="submit" class="btn btn-primary btn-block">نشر التقييم مباشرة</button>
         </form>
       `);
       document.getElementById('m-rev-form').addEventListener('submit', async (e) => {
@@ -1942,16 +1819,12 @@ async function saveLocal() {
         const ex = Number(document.getElementById('mr-e').value);
         const fl = Number(document.getElementById('mr-f').value);
         const overallRating = +(((c + ex + fl) / 3).toFixed(1));
-        const status = fb.isAdmin ? 'approved' : 'pending';
-        await cloudAdd('reviews', { professorName, courseCode, clarityRating: c, examRating: ex, flexibilityRating: fl, overallRating, comment: document.getElementById('mr-comment').value.trim(), status, createdAt: new Date().toISOString() });
+        await cloudAdd('reviews', { professorName, courseCode, clarityRating: c, examRating: ex, flexibilityRating: fl, overallRating, comment: document.getElementById('mr-comment').value.trim(), status: 'approved', createdAt: new Date().toISOString() });
         closeModal();
-        showToast(fb.isAdmin ? 'تم نشر التقييم' : 'تم إرسال مشاركتك! ستظهر لجميع الطلاب بعد موافقة المشرف.');
+        showToast('تم نشر التقييم مباشرة!');
       });
     }
 
-    /* =====================================================================
-     * 13. IN-APP VIEWER (DRIVE IFRAME / TEXT / LOCAL PDF / MULTI-PAGE IMAGES)
-     * ===================================================================== */
     async function openItemViewer(kind, id) {
       const list = kind === 'summary' ? [...sharedData.summaries, ...localData.localSummaries] : [...sharedData.exams, ...localData.localExams];
       const item = list.find((x) => x.id === id);
@@ -1982,7 +1855,6 @@ async function saveLocal() {
         return;
       }
 
-      // Local PDF / Image files from IndexedDB
       revokeViewerUrls();
       const loaded = [];
       for (const fd of (item.files || [])) {
@@ -2031,9 +1903,6 @@ async function saveLocal() {
       document.getElementById('v-next')?.addEventListener('click', () => { if (state.viewer.idx < state.viewer.items.length - 1) { state.viewer.idx++; state.viewer.zoom = 1; state.viewer.rotation = 0; renderViewer(); } });
     }
 
-    /* =====================================================================
-     * 14. VIEW: TOOLS (TIMER 50/10/25 ONLY, GPA, TASKS, BACKUP)
-     * ===================================================================== */
     function renderTools() {
       let inner = '';
       if (state.toolsTab === 'timer') {
@@ -2145,9 +2014,6 @@ async function saveLocal() {
       return { sem, cum, st };
     }
 
-    /* =====================================================================
-     * 15. VIEWS: BOOKMARKS, CONTRIBUTE, ADMIN DASHBOARD
-     * ===================================================================== */
     function renderBookmarks() {
       const sums = getPublishedSummaries().filter((s) => isBookmarked('summary', s.id));
       const exs = getPublishedExams().filter((e) => isBookmarked('exam', e.id));
@@ -2163,7 +2029,7 @@ async function saveLocal() {
 
     function renderContribute() {
       return `
-        <div class="section-head"><div><h2 class="section-title">ساهم بمشاركة</h2><p class="section-sub">تُرسل المشاركات للمراجعة ثم تظهر لجميع الطلاب مباشرة</p></div></div>
+        <div class="section-head"><div><h2 class="section-title">ساهم بمشاركة</h2><p class="section-sub">تُنشر المشاركات مباشرة وتظهر لجميع الطلاب فوراً</p></div></div>
         <div class="info-box blue">نصيحة: عند مشاركة رابط من Google Drive، تأكد من ضبط الصلاحية إلى <strong>"أي شخص لديه الرابط"</strong> ليتمكن جميع الطلاب من فتحه.</div>
         <div class="seg-tabs" style="grid-template-columns:repeat(3,1fr);">
           <button type="button" class="seg-tab${state.contribTab === 'summary' ? ' active' : ''}" data-action="set-contrib-tab" data-tab="summary">ملخص (Drive)</button>
@@ -2177,13 +2043,13 @@ async function saveLocal() {
               <div class="field-group"><label class="field-label">عنوان الملخص *</label><input id="cts-t" type="text" class="input" required /></div>
               <div class="field-group"><label class="field-label">رابط Google Drive *</label><input id="cts-u" type="url" dir="ltr" class="input" style="text-align:left;" required placeholder="https://drive.google.com/file/d/..." /></div>
               <div class="field-group"><label class="field-label">اسمك (اختياري)</label><input id="cts-n" type="text" class="input" /></div>
-              <button type="submit" class="btn btn-primary btn-block">إرسال الملخص للمراجعة</button>
+              <button type="submit" class="btn btn-primary btn-block">نشر الملخص مباشرة</button>
             </form>` : state.contribTab === 'exam' ? `
             <form id="ct-ex-form">
               <div class="field-group"><label class="field-label">المادة *</label><select id="cte-c" class="select" required>${courseOptionsHTML('')}</select></div>
               <div class="grid-2"><div class="field-group"><label class="field-label">النوع</label><select id="cte-ty" class="select">${['ميد','فاينل','فيرست','سكند','تكميلي'].map((t) => `<option value="${t}">${t}</option>`).join('')}</select></div><div class="field-group"><label class="field-label">السنة</label><input id="cte-y" type="text" class="input" placeholder="2025" /></div></div>
               <div class="field-group"><label class="field-label">رابط Google Drive *</label><input id="cte-u" type="url" dir="ltr" class="input" style="text-align:left;" required placeholder="https://drive.google.com/file/d/..." /></div>
-              <button type="submit" class="btn btn-primary btn-block">إرسال السؤال للمراجعة</button>
+              <button type="submit" class="btn btn-primary btn-block">نشر السؤال مباشرة</button>
             </form>` : `
             <form id="ct-rev-form">
               <div class="field-group"><label class="field-label">اسم الدكتور *</label><input id="ctr-n" type="text" class="input" required /></div>
@@ -2194,7 +2060,7 @@ async function saveLocal() {
                 <div><label class="field-label">المرونة</label><select id="ctr-fl" class="select">${[5,4,3,2,1].map((n) => `<option value="${n}">${n}</option>`).join('')}</select></div>
               </div>
               <div class="field-group"><label class="field-label">رأيك وتعليقك</label><textarea id="ctr-cm" class="textarea" rows="3"></textarea></div>
-              <button type="submit" class="btn btn-primary btn-block">إرسال الرأي للمراجعة</button>
+              <button type="submit" class="btn btn-primary btn-block">نشر الرأي مباشرة</button>
             </form>`}
         </div>`;
     }
@@ -2204,7 +2070,7 @@ service cloud.firestore {
   match /databases/{database}/documents {
     match /artifacts/{appId}/public/data/{col}/{docId} {
       allow read: if true;
-      allow create: if request.auth != null;
+      allow create: if true;
       allow update, delete: if request.auth != null && request.auth.token.firebase.sign_in_provider != 'anonymous';
     }
   }
@@ -2215,8 +2081,8 @@ service cloud.firestore {
         return `
           <div class="card" style="max-width:460px;margin:20px auto;">
             <h2 style="margin:0 0 6px;font-size:19px;font-weight:800;">تسجيل دخول المشرف</h2>
-            <p style="margin:0 0 14px;font-size:12.5px;color:var(--text-muted);line-height:1.5;">استخدم حساب Firebase Authentication (البريد الإلكتروني وكلمة المرور) لإدارة المنصة ومراجعة المشاركات.</p>
-            ${!fb.ready ? `<div class="info-box amber">Firebase غير متصل حالياً في هذه البيئة — يمكنك استخدام الوضع المحلي وتصدير النسخة الاحتياطية.</div>` : ''}
+            <p style="margin:0 0 14px;font-size:12.5px;color:var(--text-muted);line-height:1.5;">استخدم حساب Firebase Authentication (البريد الإلكتروني وكلمة المرور) لإدارة المنصة وحذف المشاركات أو تعديل الإعلان.</p>
+            ${!fb.ready ? `<div class="info-box amber">Firebase غير متصل حالياً في هذه البيئة.</div>` : ''}
             <form id="admin-login-form">
               <div class="field-group"><label class="field-label">البريد الإلكتروني</label><input id="ad-email" type="email" dir="ltr" class="input" style="text-align:left;" required placeholder="admin@example.com" /></div>
               <div class="field-group"><label class="field-label">كلمة المرور</label><input id="ad-pass" type="password" dir="ltr" class="input" style="text-align:left;" required placeholder="••••••••" /></div>
@@ -2271,9 +2137,6 @@ service cloud.firestore {
       `;
     }
 
-    /* =====================================================================
-     * 16. MASTER RENDER & INPUT BINDINGS
-     * ===================================================================== */
     function render() {
       const main = document.getElementById('app-main');
       const isRoot = ['home', 'courses', 'summaries', 'exams', 'tools'].includes(state.view);
@@ -2328,7 +2191,6 @@ service cloud.firestore {
       document.getElementById('rev-course')?.addEventListener('change', (e) => { state.revCourse = e.target.value; render(); });
       document.getElementById('t-auto-break')?.addEventListener('change', (e) => { state.timerAutoBreak = e.target.checked; });
 
-      // GPA
       const updGpa = () => {
         const box = document.getElementById('gpa-res'); if (!box) return;
         const r = calcGPA();
@@ -2341,36 +2203,33 @@ service cloud.firestore {
       document.querySelectorAll('[data-gg]').forEach((el) => el.addEventListener('input', (e) => { state.gpaRows[Number(el.getAttribute('data-gg'))].grade = e.target.value; updGpa(); }));
       document.querySelectorAll('[data-gd]').forEach((el) => el.addEventListener('click', () => { if (state.gpaRows.length > 1) { state.gpaRows.splice(Number(el.getAttribute('data-gd')), 1); render(); } }));
 
-      // Tasks
       document.getElementById('task-form')?.addEventListener('submit', (e) => {
         e.preventDefault(); const t = document.getElementById('task-inp').value.trim(); if (!t) return;
         localData.tasks.unshift({ id: uid('tk'), text: t, done: false }); saveLocal(); render();
       });
 
-      // Contribute forms
       document.getElementById('ct-sum-form')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const url = document.getElementById('cts-u').value.trim();
-        await cloudAdd('summaries', { courseCode: document.getElementById('cts-c').value, title: document.getElementById('cts-t').value.trim(), url, driveFileId: parseDriveId(url), type: parseDriveId(url) ? 'drive' : 'link', uploaderName: document.getElementById('cts-n').value.trim(), status: fb.isAdmin ? 'approved' : 'pending', createdAt: new Date().toISOString() });
-        showToast(fb.isAdmin ? 'تم النشر مباشرة' : 'تم إرسال مشاركتك! ستظهر لجميع الطلاب بعد موافقة المشرف.');
+        await cloudAdd('summaries', { courseCode: document.getElementById('cts-c').value, title: document.getElementById('cts-t').value.trim(), url, driveFileId: parseDriveId(url), type: parseDriveId(url) ? 'drive' : 'link', uploaderName: document.getElementById('cts-n').value.trim(), status: 'approved', createdAt: new Date().toISOString() });
+        showToast('تم نشر الملخص مباشرة لجميع الطلاب!');
         e.target.reset();
       });
       document.getElementById('ct-ex-form')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const url = document.getElementById('cte-u').value.trim();
-        await cloudAdd('exams', { courseCode: document.getElementById('cte-c').value, examType: document.getElementById('cte-ty').value, year: document.getElementById('cte-y').value.trim(), url, driveFileId: parseDriveId(url), status: fb.isAdmin ? 'approved' : 'pending', createdAt: new Date().toISOString() });
-        showToast(fb.isAdmin ? 'تم النشر مباشرة' : 'تم إرسال مشاركتك! ستظهر لجميع الطلاب بعد موافقة المشرف.');
+        await cloudAdd('exams', { courseCode: document.getElementById('cte-c').value, examType: document.getElementById('cte-ty').value, year: document.getElementById('cte-y').value.trim(), url, driveFileId: parseDriveId(url), status: 'approved', createdAt: new Date().toISOString() });
+        showToast('تم نشر السؤال مباشرة لجميع الطلاب!');
         e.target.reset();
       });
       document.getElementById('ct-rev-form')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const cl = Number(document.getElementById('ctr-cl').value), ex = Number(document.getElementById('ctr-ex').value), fl = Number(document.getElementById('ctr-fl').value);
-        await cloudAdd('reviews', { professorName: document.getElementById('ctr-n').value.trim(), courseCode: document.getElementById('ctr-c').value, clarityRating: cl, examRating: ex, flexibilityRating: fl, overallRating: +(((cl + ex + fl) / 3).toFixed(1)), comment: document.getElementById('ctr-cm').value.trim(), status: fb.isAdmin ? 'approved' : 'pending', createdAt: new Date().toISOString() });
-        showToast(fb.isAdmin ? 'تم النشر مباشرة' : 'تم إرسال مشاركتك! ستظهر لجميع الطلاب بعد موافقة المشرف.');
+        await cloudAdd('reviews', { professorName: document.getElementById('ctr-n').value.trim(), courseCode: document.getElementById('ctr-c').value, clarityRating: cl, examRating: ex, flexibilityRating: fl, overallRating: +(((cl + ex + fl) / 3).toFixed(1)), comment: document.getElementById('ctr-cm').value.trim(), status: 'approved', createdAt: new Date().toISOString() });
+        showToast('تم نشر الرأي مباشرة لجميع الطلاب!');
         e.target.reset();
       });
 
-      // Admin login / register / banner
       document.getElementById('admin-login-form')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!fb.auth) { showToast('Firebase غير متصل حالياً'); return; }
@@ -2393,11 +2252,8 @@ service cloud.firestore {
         await cloudSaveBanner({ text: document.getElementById('bn-text').value.trim(), type: document.getElementById('bn-type').value, active: document.getElementById('bn-active').checked, updatedAt: new Date().toISOString() });
         showToast('تم تحديث الإعلان المباشر');
       });
-    }approved: true,
+    }
 
-    /* =====================================================================
-     * 17. GLOBAL CLICK DELEGATION
-     * ===================================================================== */
     document.addEventListener('click', async (e) => {
       const nav = e.target.closest('[data-nav]');
       if (nav) { navigate(nav.getAttribute('data-nav')); return; }
@@ -2433,158 +2289,4 @@ service cloud.firestore {
             const id = actEl.getAttribute('data-id'), src = actEl.getAttribute('data-src');
             confirmAction('حذف الملخص', 'هل أنت متأكد من حذف هذا الملخص؟', 'حذف', async () => {
               if (src === 'local') { await idbDeleteByOwner(id); localData.localSummaries = localData.localSummaries.filter((x) => x.id !== id); saveLocal(); }
-              else await cloudDelete('summaries', id);
-              showToast('تم الحذف'); render();
-            });
-            break;
-          }
-          case 'del-exam': {
-            const id = actEl.getAttribute('data-id'), src = actEl.getAttribute('data-src');
-            confirmAction('حذف النموذج', 'هل أنت متأكد من حذف سؤال السنوات؟', 'حذف', async () => {
-              if (src === 'local') { await idbDeleteByOwner(id); localData.localExams = localData.localExams.filter((x) => x.id !== id); saveLocal(); }
-              else await cloudDelete('exams', id);
-              showToast('تم الحذف'); render();
-            });
-            break;
-          }
-          case 'del-review': {
-            const id = actEl.getAttribute('data-id');
-            confirmAction('حذف التقييم', 'هل أنت متأكد من حذف هذا التقييم؟', 'حذف', async () => { await cloudDelete('reviews', id); showToast('تم الحذف'); });
-            break;
-          }
-          case 'ad-approve':
-            await cloudUpdate(actEl.getAttribute('data-col'), actEl.getAttribute('data-id'), { status: 'approved' });
-            showToast('تم قبول ونشر المشاركة للجميع');
-            break;
-          case 'ad-delete':
-            await cloudDelete(actEl.getAttribute('data-col'), actEl.getAttribute('data-id'));
-            showToast('تم رفض وحذف المشاركة');
-            break;
-          case 'admin-logout':
-            if (fb.auth) { await signOut(fb.auth); await signInAnonymously(fb.auth).catch(() => {}); }
-            showToast('تم تسجيل الخروج');
-            break;
-          case 'copy-rules': copyText(FIRESTORE_RULES_SNIPPET); break;
-          case 't-preset':
-            clearInterval(timerInterval); state.timerRunning = false; state.timerFinished = false;
-            state.timerDuration = Number(actEl.getAttribute('data-sec')); state.timerLeft = state.timerDuration; state.timerMode = actEl.getAttribute('data-mode'); render();
-            break;
-          case 't-toggle':
-            if (state.timerRunning) { clearInterval(timerInterval); state.timerRunning = false; render(); }
-            else {
-              state.timerFinished = false; if (state.timerLeft <= 0) state.timerLeft = state.timerDuration;
-              state.timerRunning = true;
-              timerInterval = setInterval(() => {
-                if (state.timerLeft <= 1) {
-                  clearInterval(timerInterval); state.timerRunning = false; state.timerLeft = 0; playBeep();
-                  if (state.timerMode === 'study' && state.timerDuration === 3000 && state.timerAutoBreak) {
-                    showToast('انتهت 50 دقيقة! تم التبديل إلى 10 دقائق بريك');
-                    state.timerMode = 'break'; state.timerDuration = 600; state.timerLeft = 600;
-                  } else { state.timerFinished = true; showToast(state.timerMode === 'break' ? 'انتهى البريك!' : 'انتهت جلسة الدراسة!'); }
-                  render(); return;
-                }
-                state.timerLeft--;
-                const cl = document.getElementById('t-clock'), ci = document.getElementById('t-circle');
-                if (cl) cl.textContent = formatTimer(state.timerLeft);
-                if (ci) { const c = 2 * Math.PI * 92; ci.setAttribute('stroke-dashoffset', String(c * (1 - ((state.timerDuration - state.timerLeft) / state.timerDuration)))); }
-              }, 1000);
-              render();
-            }
-            break;
-          case 't-reset': clearInterval(timerInterval); state.timerRunning = false; state.timerFinished = false; state.timerLeft = state.timerDuration; render(); break;
-          case 't-next': clearInterval(timerInterval); state.timerFinished = false; if (state.timerMode === 'break') { state.timerMode = 'study'; state.timerDuration = 3000; state.timerLeft = 3000; } else { state.timerMode = 'break'; state.timerDuration = 600; state.timerLeft = 600; } render(); break;
-          case 'gpa-add': state.gpaRows.push({ name: '', credits: '3', grade: '' }); render(); break;
-          case 'task-toggle': { const tk = localData.tasks.find((x) => x.id === actEl.getAttribute('data-id')); if (tk) tk.done = !tk.done; saveLocal(); render(); break; }
-          case 'task-del': localData.tasks = localData.tasks.filter((x) => x.id !== actEl.getAttribute('data-id')); saveLocal(); render(); break;
-          case 'task-clear-done': localData.tasks = localData.tasks.filter((x) => !x.done); saveLocal(); render(); break;
-          case 'export-json': {
-            const inc = !!document.getElementById('bk-inc-files')?.checked;
-            const payload = JSON.parse(JSON.stringify(localData));
-            if (inc) {
-              const all = await idbGetAll();
-              payload._files = [];
-              for (const f of all) payload._files.push({ ...f, blob: undefined, dataUrl: await blobToDataURL(f.blob) });
-            }
-            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'sanad-huqooq-local-backup.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
-            showToast('تم تصدير النسخة الاحتياطية');
-            break;
-          }
-          case 'import-json': document.getElementById('import-json-input').click(); break;
-          case 'reset-local':
-            confirmAction('إعادة ضبط الجهاز', 'سيتم مسح بيانات جهازك المحلية فقط (ولن تُمس بيانات Firebase المشتركة).', 'مسح محلي', async () => {
-              await idbClear(); thumbCache.clear(); localData = createEmptyLocal(); saveLocal(); showToast('تم مسح البيانات المحلية'); render();
-            });
-            break;
-        }
-        return;
-      }
-
-      const cBtn = e.target.closest('[data-open-course]');
-      if (cBtn) openCourse(cBtn.getAttribute('data-open-course'));
-    });
-
-    document.getElementById('modal-backdrop').addEventListener('click', (e) => { if (e.target.id === 'modal-backdrop') closeModal(); });
-    document.getElementById('import-json-input').addEventListener('change', (e) => {
-      const f = e.target.files?.[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = async () => {
-        try {
-          const parsed = JSON.parse(String(r.result));
-          const files = Array.isArray(parsed._files) ? parsed._files : [];
-          delete parsed._files;
-          for (const rec of files) await idbPut({ ...rec, dataUrl: undefined, blob: dataURLToBlob(rec.dataUrl, rec.mimeType) });
-          localData = Object.assign(createEmptyLocal(), parsed); saveLocal(); showToast('تم استيراد النسخة الاحتياطية'); render();
-        } catch (err) { showToast('ملف غير صالح'); }
-      };
-      r.readAsText(f); e.target.value = '';
-    });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (state.viewer.open) closeViewer(); else closeModal(); } });
-    window.addEventListener('resize', () => { const dt = document.getElementById('desktop-page-title'); if (dt) dt.style.display = window.innerWidth >= 960 ? 'block' : 'none'; });
-
-    /* =====================================================================
-     * 18. BOOTSTRAP
-     * ===================================================================== */
-    initTheme();
-    render();
-    initIDB();
-    initFirebase();
-  </script>
-</body>
-</html>
-<script type="module">
-  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyARI1ojFeCpk2SDwgFJcFhc-fJDtWFAheU",
-    authDomain: "law-yuni.firebaseapp.com",
-    projectId: "law-yuni",
-    storageBucket: "law-yuni.appspot.com",
-    messagingSenderId: "1016504241804",
-    appId: "1:1016504241804:web:4c1c1b8dd69ffbfae6121f",
-    measurementId: "G-7D7R87SJ74"
-  };
-
-  const app = initializeApp(firebaseConfig);
-</script>
-import { getFirestore, collection, addDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
-
-import { getFirestore, collection, addDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
-
-async function saveSummaryToFirestore(summaryData) {
-  try {
-    const db = getFirestore();
-    const docRef = await addDoc(collection(db, 'summaries'), {
-      ...summaryData,
-      status: 'approved',
-      createdat: new Date().toISOString()
-    });
-    console.log("تم الحفظ بنجاح، رقم الوثيقة: ", docRef.id);
-    alert('تم النشر بنجاح!');
-    return docRef.id;
-  } catch (e) {
-    console.error("خطأ في الحفظ: ", e);
-    alert('صار خطأ أثناء الحفظ: ' + e.message);
-    return null;
-  }
-}
+              else await cloudDelete('
