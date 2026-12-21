@@ -2393,7 +2393,7 @@ service cloud.firestore {
         await cloudSaveBanner({ text: document.getElementById('bn-text').value.trim(), type: document.getElementById('bn-type').value, active: document.getElementById('bn-active').checked, updatedAt: new Date().toISOString() });
         showToast('تم تحديث الإعلان المباشر');
       });
-    }
+    }approved: true,
 
     /* =====================================================================
      * 17. GLOBAL CLICK DELEGATION
