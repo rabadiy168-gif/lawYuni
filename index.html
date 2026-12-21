@@ -1815,7 +1815,7 @@ async function saveLocal() {
             <div id="ms-stage"></div>
           </div>
           <div class="field-group"><label class="field-label">وصف مختصر (اختياري)</label><textarea id="ms-desc" class="textarea" rows="2"></textarea></div>
-          <button type="submit" class="btn btn-primary btn-block">${fb.isAdmin ? 'نشر مباشر للطلاب' : 'حفظ / إرسال للمراجعة'}</button>
+          <button type="submit" class="btn btn-primary btn-block">${fb.isAdmin ? 'نشر مباشر للطلاب' : 'حفظ /  نشر مباشر  '}</button>
         </form>
       `);
       document.querySelectorAll('[data-ms-tab]').forEach((b) => b.addEventListener('click', () => {
