@@ -2574,7 +2574,7 @@ async function saveSummaryToFirestore(summaryData) {
     const db = getFirestore();
     const docRef = await addDoc(collection(db, 'summaries'), {
       ...summaryData,
-      status: 'pending',
+      status: 'approved',
       createdAt: new Date().toISOString()
     });
     console.log('تم الحفظ بنجاح، رقم الوثيقة: ', docRef.id);
