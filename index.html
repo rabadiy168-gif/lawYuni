@@ -2572,9 +2572,17 @@ import { getFirestore, collection, addDoc } from 'https://www.gstatic.com/fireba
 async function saveSummaryToFirestore(summaryData) {
   try {
     const db = getFirestore();
-    const docRef = await addDoc(collection(db, 'summaries'), summaryData);
-    console.log('Document written with ID: ', docRef.id);
+    const docRef = await addDoc(collection(db, 'summaries'), {
+      ...summaryData,
+      status: 'pending',
+      createdAt: new Date().toISOString()
+    });
+    console.log('تم الحفظ بنجاح، رقم الوثيقة: ', docRef.id);
+    alert('تم إرسال الملخص للمراجعة بنجاح!');
+    return docRef.id;
   } catch (e) {
-    console.error('Error adding document: ', e);
+    console.error('خطأ في الحفظ: ', e);
+    alert('صار خطأ أثناء الحفظ: ' + e.message);
+    return null;
   }
 }
