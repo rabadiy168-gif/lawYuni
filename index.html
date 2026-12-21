@@ -14,6 +14,809 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* =====================================================================
+     * 1. DESIGN SYSTEM & THEME TOKENS (100% SELF-CONTAINED CSS)
+     * ===================================================================== */
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #edf1f7;
+      --text: #0f172a;
+      --text-muted: #5b6b82;
+      --border: #dfe6ef;
+      --primary: #13294B;
+      --primary-2: #1c3b6b;
+      --primary-soft: #e8eef7;
+      --emerald: #0F766E;
+      --emerald-soft: #e6f4f2;
+      --gold: #B48A2C;
+      --gold-light: #d6b15c;
+      --gold-soft: #fbf5e6;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --cyan: #0e7490;
+      --cyan-soft: #ecfeff;
+      --shadow-sm: 0 2px 10px -2px rgba(19, 41, 75, 0.06);
+      --shadow-md: 0 12px 30px -8px rgba(19, 41, 75, 0.12);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-xl: 22px;
+      --sidebar-w: 268px;
+      --header-h: 62px;
+      --bottom-nav-h: 66px;
+    }
+
+    html.dark {
+      --bg: #0b1220;
+      --surface: #111a2c;
+      --surface-2: #162238;
+      --surface-3: #1e2c45;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #25344f;
+      --primary: #1e3a66;
+      --primary-2: #2a4f8a;
+      --primary-soft: rgba(30, 58, 102, 0.45);
+      --emerald: #14b8a6;
+      --emerald-soft: rgba(15, 118, 110, 0.2);
+      --gold: #d4aa4b;
+      --gold-light: #e7c677;
+      --gold-soft: rgba(180, 138, 44, 0.18);
+      --rose: #fb7185;
+      --rose-soft: rgba(190, 18, 60, 0.2);
+      --blue: #60a5fa;
+      --blue-soft: rgba(29, 78, 216, 0.2);
+      --purple: #a78bfa;
+      --purple-soft: rgba(109, 40, 217, 0.2);
+      --amber: #fbbf24;
+      --amber-soft: rgba(180, 83, 9, 0.2);
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(14, 116, 144, 0.2);
+      --shadow-sm: 0 2px 12px -2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 14px 32px -8px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      direction: rtl;
+    }
+
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: transparent; }
+    a { color: inherit; text-decoration: none; }
+    .hidden { display: none !important; }
+
+    /* =====================================================================
+     * 2. APP SHELL (DESKTOP RIGHT SIDEBAR + MOBILE BOTTOM BAR)
+     * ===================================================================== */
+    .app-shell { display: flex; min-height: 100vh; width: 100%; }
+
+    .sidebar {
+      display: none;
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 18px 14px;
+      flex-direction: column;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    @media (min-width: 960px) {
+      .sidebar { display: flex; }
+      .main-area { margin-right: var(--sidebar-w); }
+      .bottom-nav { display: none !important; }
+      .mobile-only { display: none !important; }
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 4px 6px 15px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+      text-align: right;
+      width: 100%;
+    }
+
+    .brand-icon {
+      width: 42px; height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #13294B, #1e3f73);
+      color: #d6b15c;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(180, 138, 44, 0.4);
+      box-shadow: 0 4px 12px rgba(19, 41, 75, 0.2);
+    }
+
+    .brand-title { font-size: 17px; font-weight: 800; line-height: 1.2; color: var(--text); }
+    .brand-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; line-height: 1.2; }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .side-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: background 0.15s, color 0.15s;
+    }
+    .side-btn:hover { background: var(--surface-3); color: var(--text); }
+    .side-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(19, 41, 75, 0.2);
+    }
+    html.dark .side-btn.active { background: var(--gold); color: #0b1220; }
+    .side-btn-left { display: flex; align-items: center; gap: 10px; }
+
+    .nav-count {
+      font-size: 11px; font-weight: 800;
+      padding: 2px 8px; border-radius: 999px;
+      background: var(--surface-3); color: var(--text-muted);
+    }
+    .side-btn.active .nav-count { background: rgba(255,255,255,0.2); color: #fff; }
+    html.dark .side-btn.active .nav-count { background: rgba(11,18,32,0.2); color: #0b1220; }
+    .nav-count.pending { background: var(--rose-soft); color: var(--rose); }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 35;
+      height: var(--header-h);
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 12px;
+    }
+    html.dark .topbar { background: rgba(17,26,44,0.92); }
+
+    .topbar-right { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .topbar-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+
+    .icon-btn {
+      position: relative;
+      width: 36px; height: 36px;
+      border-radius: 11px;
+      background: var(--surface-3);
+      color: var(--text);
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.14s, transform 0.1s;
+    }
+    .icon-btn:hover { background: var(--border); }
+    .icon-btn:active { transform: scale(0.95); }
+
+    .badge-dot {
+      position: absolute; top: -4px; left: -4px;
+      min-width: 18px; height: 18px;
+      padding: 0 5px; border-radius: 999px;
+      background: var(--gold); color: #0b1220;
+      font-size: 10px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid var(--surface);
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 14px calc(var(--bottom-nav-h) + 28px);
+      flex: 1;
+    }
+    @media (min-width: 960px) {
+      .main-container { padding: 22px 26px 40px; }
+    }
+
+    /* Mobile Bottom Navigation (5 exact items) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; right: 0; left: 0;
+      height: var(--bottom-nav-h);
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      padding: 4px;
+      z-index: 40;
+      box-shadow: 0 -4px 20px rgba(19, 41, 75, 0.08);
+    }
+    html.dark .bottom-nav { background: rgba(17,26,44,0.96); }
+
+    .bnav-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; height: 54px; border-radius: 12px;
+      color: var(--text-muted); font-size: 11px; font-weight: 700;
+    }
+    .bnav-btn.active { color: var(--primary); background: var(--primary-soft); font-weight: 800; }
+    html.dark .bnav-btn.active { color: var(--gold-light); background: var(--gold-soft); }
+
+    /* =====================================================================
+     * 3. COMPONENTS (CARDS, BUTTONS, INPUTS, BADGES, BANNERS)
+     * ===================================================================== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #13294B 0%, #193765 65%, #0F766E 140%);
+      color: #fff;
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      border: 1px solid rgba(180, 138, 44, 0.35);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 14px;
+    }
+    .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; font-weight: 700; padding: 4px 10px;
+      border-radius: 999px; background: rgba(180, 138, 44, 0.22);
+      color: #f3d68b; border: 1px solid rgba(180, 138, 44, 0.4);
+    }
+    .hero h1 { margin: 0; font-size: 22px; font-weight: 800; }
+    .hero p { margin: 6px 0 0; font-size: 13px; color: #e2e8f0; line-height: 1.55; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.22);
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 999px; background: #34d399; }
+    .status-dot.local { background: #fbbf24; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 15px; border-radius: 12px; font-size: 13px; font-weight: 700;
+      transition: transform 0.1s, opacity 0.15s, background 0.15s; white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    html.dark .btn-primary { background: var(--gold); color: #0b1220; }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-gold { background: var(--gold); color: #0b1220; }
+    .btn-soft { background: var(--surface-3); color: var(--text); border: 1px solid var(--border); }
+    .btn-soft:hover { background: var(--border); }
+    .btn-danger { background: var(--rose-soft); color: var(--rose); border: 1px solid rgba(190, 18, 60, 0.25); }
+    .btn-hero-glass { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.24); }
+    .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 10px; }
+    .btn-block { width: 100%; }
+
+    .input, .select, .textarea {
+      width: 100%; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px; font-size: 13.5px; color: var(--text); outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--gold); box-shadow: 0 0 0 3px rgba(180, 138, 44, 0.18);
+    }
+    .textarea { resize: vertical; min-height: 76px; line-height: 1.5; }
+    .field-label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
+    .field-group { margin-bottom: 12px; }
+
+    /* Announcement Banner */
+    .live-banner {
+      border-radius: 14px; padding: 11px 14px; margin-bottom: 14px;
+      display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .live-banner.info { background: var(--blue-soft); color: var(--blue); border-color: rgba(29, 78, 216, 0.25); }
+    .live-banner.urgent { background: var(--rose-soft); color: var(--rose); border-color: rgba(190, 18, 60, 0.25); }
+    .live-banner.success { background: var(--emerald-soft); color: var(--emerald); border-color: rgba(15, 118, 110, 0.25); }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    @media (min-width: 700px) { .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 11px; }
+    @media (min-width: 620px) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 960px) { .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    .grid-cards { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 680px) { .grid-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .grid-filters { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 14px; }
+    @media (min-width: 640px) { .grid-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    .grid-filters-5 { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 14px; }
+    @media (min-width: 640px) { .grid-filters-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 960px) { .grid-filters-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 13px 14px; box-shadow: var(--shadow-sm);
+    }
+    .stat-label { font-size: 11.5px; color: var(--text-muted); font-weight: 700; }
+    .stat-val { font-size: 20px; font-weight: 800; margin-top: 2px; color: var(--text); }
+
+    .hub-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 14px; text-align: right;
+      display: flex; flex-direction: column; gap: 9px; box-shadow: var(--shadow-sm);
+      transition: border-color 0.14s, transform 0.14s, box-shadow 0.14s;
+    }
+    .hub-card:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .hub-top { display: flex; align-items: flex-start; justify-content: space-between; width: 100%; }
+    .hub-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+    .hub-title { font-size: 14.5px; font-weight: 800; margin: 0; }
+    .hub-desc { font-size: 12px; color: var(--text-muted); margin: 2px 0 0; }
+
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .section-title { margin: 0; font-size: 20px; font-weight: 800; }
+    .section-sub { margin: 2px 0 0; font-size: 12px; color: var(--text-muted); }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      border: 1px solid transparent; white-space: nowrap;
+    }
+    .badge-muted { background: var(--surface-3); color: var(--text-muted); border-color: var(--border); }
+    .badge-gold { background: var(--gold-soft); color: var(--gold); border-color: rgba(180, 138, 44, 0.3); }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald); border-color: rgba(15, 118, 110, 0.25); }
+    .badge-rose { background: var(--rose-soft); color: var(--rose); border-color: rgba(190, 18, 60, 0.25); }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); border-color: rgba(29, 78, 216, 0.25); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); border-color: rgba(109, 40, 217, 0.25); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); border-color: rgba(180, 83, 9, 0.25); }
+    .badge-cyan { background: var(--cyan-soft); color: var(--cyan); border-color: rgba(14, 116, 144, 0.25); }
+
+    .pills-row { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none; }
+    .pills-row::-webkit-scrollbar { display: none; }
+    .pill {
+      flex-shrink: 0; padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: var(--surface); color: var(--text-muted); border: 1px solid var(--border);
+    }
+    .pill.active { background: var(--primary); color: #fff; border-color: transparent; }
+    html.dark .pill.active { background: var(--gold); color: #0b1220; }
+
+    .seg-tabs { display: grid; gap: 6px; padding: 5px; background: var(--surface-3); border-radius: 14px; margin-bottom: 15px; }
+    .seg-tab { padding: 9px 7px; border-radius: 10px; font-size: 12px; font-weight: 700; color: var(--text-muted); text-align: center; }
+    .seg-tab.active { background: var(--surface); color: var(--text); font-weight: 800; box-shadow: var(--shadow-sm); }
+
+    .progress-track { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--emerald), #14b8a6); transition: width 0.3s; }
+
+    .empty-state {
+      background: var(--surface); border: 1.5px dashed var(--border);
+      border-radius: var(--radius-xl); padding: 34px 18px; text-align: center;
+    }
+    .empty-icon {
+      width: 54px; height: 54px; border-radius: 16px; background: var(--surface-3);
+      color: var(--text-muted); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;
+    }
+    .empty-state h3 { margin: 0; font-size: 16px; font-weight: 800; }
+    .empty-state p { margin: 6px auto 15px; max-width: 390px; font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    .info-box { padding: 10px 12px; border-radius: 12px; font-size: 12px; font-weight: 700; margin-bottom: 11px; line-height: 1.5; }
+    .info-box.emerald { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(15, 118, 110, 0.25); }
+    .info-box.amber { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(180, 83, 9, 0.25); }
+    .info-box.rose { background: var(--rose-soft); color: var(--rose); border: 1px solid rgba(190, 18, 60, 0.25); }
+    .info-box.blue { background: var(--blue-soft); color: var(--blue); border-color: rgba(29, 78, 216, 0.25); border-style: solid; border-width: 1px; }
+
+    .row-actions { display: flex; align-items: center; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+
+    /* =====================================================================
+     * 4. VISUAL PREREQUISITE TREE
+     * ===================================================================== */
+    .tree-track-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-xl); padding: 15px; margin-bottom: 14px;
+      box-shadow: var(--shadow-sm); overflow-x: auto;
+    }
+    .tree-track-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .tree-track-title { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .track-dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; }
+
+    .tree-canvas { display: flex; flex-direction: column; align-items: center; min-width: 280px; padding: 4px 0 6px; }
+    .tree-row { display: flex; align-items: stretch; justify-content: center; gap: 9px; flex-wrap: wrap; width: 100%; }
+    .tree-node {
+      position: relative; background: var(--surface-2); border: 1.5px solid var(--border);
+      border-radius: 13px; padding: 9px 11px; min-width: 108px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      cursor: pointer; transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+    }
+    .tree-node:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: var(--shadow-sm); }
+    .tree-node.done { background: var(--emerald-soft); border-color: var(--emerald); }
+    .tree-node.shared { border-style: dashed; border-color: var(--gold); }
+    .tree-node-name { font-size: 12.5px; font-weight: 800; color: var(--text); }
+    .tree-node-code { font-size: 11px; font-weight: 700; color: var(--text-muted); direction: ltr; }
+    .tree-node-check {
+      position: absolute; top: -7px; left: -7px; width: 20px; height: 20px;
+      border-radius: 999px; background: var(--surface); border: 1.5px solid var(--border);
+      color: transparent; display: flex; align-items: center; justify-content: center; font-size: 11px;
+    }
+    .tree-node.done .tree-node-check { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+    .tree-arrow-down { display: flex; flex-direction: column; align-items: center; height: 22px; justify-content: center; }
+    .tree-arrow-line { width: 2px; height: 14px; background: var(--text-muted); opacity: 0.5; }
+    .tree-arrow-head { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid var(--text-muted); opacity: 0.65; }
+    .tree-branch-bar { width: 68%; max-width: 520px; height: 2px; background: var(--text-muted); opacity: 0.4; margin-bottom: 6px; }
+    .tree-merge-label {
+      font-size: 10.5px; font-weight: 700; color: var(--gold);
+      background: var(--gold-soft); border: 1px solid rgba(180, 138, 44, 0.35);
+      padding: 2px 9px; border-radius: 999px; margin: 4px 0;
+    }
+
+    /* =====================================================================
+     * 5. TIMER, DROPZONE, STAGING, GPA, CODE BOX
+     * ===================================================================== */
+    .timer-svg-wrap { position: relative; width: 210px; height: 210px; margin: 0 auto; }
+    .timer-svg-wrap svg { transform: rotate(-90deg); width: 210px; height: 210px; }
+    .timer-center {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .timer-clock { font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 1px; }
+
+    .dropzone {
+      border: 2px dashed var(--border); border-radius: 14px; padding: 18px 12px;
+      text-align: center; background: var(--surface-2); cursor: pointer;
+    }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--gold); background: var(--gold-soft); }
+    .staged-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+    .staged-thumb { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--surface-2); }
+    .staged-thumb img { width: 100%; height: 80px; object-fit: cover; display: block; }
+    .staged-controls { display: flex; align-items: center; justify-content: space-between; padding: 4px; background: var(--surface); border-top: 1px solid var(--border); }
+    .mini-btn { width: 22px; height: 22px; border-radius: 6px; background: var(--surface-3); font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .mini-btn.del { background: var(--rose-soft); color: var(--rose); }
+    .file-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 11px; border-radius: 12px; background: var(--rose-soft); border: 1px solid rgba(190, 18, 60, 0.25); margin-top: 8px; }
+
+    .card-thumb { width: 100%; height: 122px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--surface-3); margin-top: 10px; position: relative; display: block; }
+    .card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-thumb-label { position: absolute; bottom: 6px; right: 6px; background: rgba(15, 23, 42, 0.78); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 7px; }
+
+    .gpa-row { display: grid; grid-template-columns: 5fr 3fr 3fr 1fr; gap: 6px; align-items: center; margin-bottom: 8px; }
+    .gpa-result { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 14px; border-radius: 16px; background: var(--primary); color: #fff; text-align: center; margin-top: 12px; }
+    html.dark .gpa-result { background: var(--surface-3); }
+
+    .code-box {
+      direction: ltr; text-align: left; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px; line-height: 1.5; background: #0b1220; color: #e2e8f0;
+      padding: 13px; border-radius: 12px; overflow-x: auto; white-space: pre;
+      border: 1px solid #1e293b;
+    }
+
+    .search-results-box {
+      margin-top: 8px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 10px; box-shadow: var(--shadow-md);
+      max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
+    }
+    .search-item { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 11px; border-radius: 11px; background: var(--surface-2); text-align: right; font-size: 13px; font-weight: 700; }
+    .search-item:hover { background: var(--surface-3); }
+
+    .rating-bar-row { display: flex; align-items: center; gap: 8px; font-size: 12px; margin-bottom: 6px; }
+    .rating-bar-label { width: 108px; color: var(--text-muted); font-weight: 700; flex-shrink: 0; }
+    .rating-bar-track { flex: 1; height: 7px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+    .rating-bar-fill { height: 100%; border-radius: 999px; background: var(--gold); }
+
+    /* =====================================================================
+     * 6. MODAL, LIGHTBOX VIEWER, TOAST
+     * ===================================================================== */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(8, 15, 29, 0.62); backdrop-filter: blur(4px);
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    @media (min-width: 640px) { .modal-backdrop { align-items: center; padding: 16px; } }
+    .modal-panel {
+      width: 100%; max-width: 560px; max-height: 92vh;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px 22px 0 0; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+    @media (min-width: 640px) { .modal-panel { border-radius: 22px; } }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+    .modal-title { margin: 0; font-size: 16px; font-weight: 800; }
+    .modal-body { padding: 16px 18px 22px; overflow-y: auto; flex: 1; }
+
+    .viewer-overlay { position: fixed; inset: 0; z-index: 80; background: #070d19; color: #fff; display: flex; flex-direction: column; }
+    .viewer-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; background: #0f172a; border-bottom: 1px solid #1e293b; flex-shrink: 0; }
+    .viewer-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 8px 14px; background: #111c33; border-bottom: 1px solid #1e293b; flex-shrink: 0; }
+    .viewer-body { flex: 1; overflow: auto; display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .viewer-btn { padding: 6px 11px; border-radius: 9px; background: #1e293b; color: #fff; font-size: 12px; font-weight: 700; }
+    .viewer-btn.gold { background: var(--gold); color: #0b1220; }
+
+    .toast-wrap { position: fixed; bottom: calc(var(--bottom-nav-h) + 14px); left: 0; right: 0; z-index: 90; display: flex; justify-content: center; padding: 0 14px; pointer-events: none; }
+    @media (min-width: 960px) { .toast-wrap { bottom: 24px; } }
+    .toast-box {
+      background: #13294B; color: #fff; border: 1px solid rgba(180, 138, 44, 0.5);
+      padding: 10px 16px; border-radius: 14px; font-size: 13px; font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.28); display: flex; align-items: center; gap: 8px;
+    }
+    .toast-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--gold-light); flex-shrink: 0; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .view-anim { animation: fadeUp 0.16s ease-out both; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- DESKTOP RIGHT SIDEBAR -->
+    <aside class="sidebar" aria-label="القائمة الجانبية">
+      <button type="button" class="brand-box" data-nav="home">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v17"></path><path d="M5 7h14"></path>
+            <path d="M5 7l-2.5 5.5a3 3 0 0 0 5 0L5 7z"></path>
+            <path d="M19 7l-2.5 5.5a3 3 0 0 0 5 0L19 7z"></path>
+            <path d="M8.5 20h7"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">سند الحقوق</div>
+          <div class="brand-sub">بوابة طلاب كلية القانون • الخطة الدراسية</div>
+        </div>
+      </button>
+
+      <nav class="sidebar-nav" id="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="btn btn-gold btn-block btn-sm" data-action="open-install">تثبيت التطبيق</button>
+        <button type="button" class="btn btn-soft btn-block btn-sm" data-action="toggle-theme" id="sidebar-theme-btn">تبديل الوضع الليلي</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-right">
+          <button type="button" id="btn-back" class="icon-btn hidden" aria-label="رجوع" data-action="go-back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg>
+          </button>
+          <div class="mobile-only" style="display:flex;align-items:center;gap:8px;min-width:0;">
+            <div class="brand-icon" style="width:34px;height:34px;border-radius:10px;">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v17"></path><path d="M5 7h14"></path>
+                <path d="M5 7l-2.5 5.5a3 3 0 0 0 5 0L5 7z"></path>
+                <path d="M19 7l-2.5 5.5a3 3 0 0 0 5 0L19 7z"></path>
+                <path d="M8.5 20h7"></path>
+              </svg>
+            </div>
+            <div style="min-width:0;">
+              <div style="font-size:14.5px;font-weight:800;line-height:1.15;">سند الحقوق</div>
+              <div style="font-size:10px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">بوابة طلاب كلية القانون • الخطة الدراسية</div>
+            </div>
+          </div>
+          <div id="desktop-page-title" style="font-size:16px;font-weight:800;display:none;"></div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" title="آراء الدكاترة" aria-label="آراء الدكاترة" data-nav="reviews">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          </button>
+          <button type="button" class="icon-btn" title="المحفوظات" aria-label="المحفوظات" data-nav="bookmarks">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+            <span id="hdr-bm-badge" class="badge-dot hidden">0</span>
+          </button>
+          <button type="button" class="icon-btn" title="ساهم بمشاركة" aria-label="ساهم بمشاركة" data-nav="contribute">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg>
+          </button>
+          <button type="button" class="icon-btn" title="تثبيت التطبيق" aria-label="تثبيت التطبيق" data-action="open-install">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          </button>
+          <button type="button" class="icon-btn" title="إدارة المنصة" aria-label="إدارة المنصة" data-nav="admin">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <span id="hdr-admin-badge" class="badge-dot hidden" style="background:var(--rose);color:#fff;">0</span>
+          </button>
+          <button type="button" class="icon-btn" title="تبديل الوضع الليلي" aria-label="تبديل الوضع الليلي" data-action="toggle-theme">
+            <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path></svg>
+            <svg id="theme-icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="app-main" class="main-container"></main>
+    </div>
+  </div>
+
+  <!-- MOBILE BOTTOM NAV (5 CLEAN ITEMS) -->
+  <nav class="bottom-nav" aria-label="التنقل السفلي" id="bottom-nav"></nav>
+
+  <!-- MODAL -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="modal-title" class="modal-title"></h3>
+        <button type="button" class="icon-btn" style="width:34px;height:34px;" aria-label="إغلاق" data-action="close-modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN FILE & DRIVE VIEWER -->
+  <div id="viewer-root"></div>
+
+  <!-- TOAST -->
+  <div class="toast-wrap">
+    <div id="toast-box" class="toast-box hidden">
+      <span class="toast-dot"></span>
+      <span id="toast-text"></span>
+    </div>
+  </div>
+
+  <input id="import-json-input" type="file" accept="application/json,.json" class="hidden" />
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      addDoc,
+      collection,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* =====================================================================
+     * 1. CONSTANTS, TRACKS & EXACT 40 UNIQUE COURSES
+     * ===================================================================== */
+    const LOCAL_KEY = 'sanad_huqooq_local_v4';
+    const THEME_KEY = 'sanad_huqooq_theme_v4';
+    const IDB_NAME = 'sanad_huqooq_files_db';
+    const IDB_STORE = 'local_files';
+
+    const TRACKS = [
+      { id: 'criminal',       name: 'خطة الجنائي',       short: 'الجنائي',  badge: 'badge-rose',    dot: '#be123c' },
+      { id: 'admin',          name: 'خطة الإداري',       short: 'الإداري',  badge: 'badge-blue',    dot: '#1d4ed8' },
+      { id: 'civil',          name: 'خطة المدني',        short: 'المدني',   badge: 'badge-emerald', dot: '#0F766E' },
+      { id: 'constitutional', name: 'خطة الدستوري',      short: 'الدستوري', badge: 'badge-purple',  dot: '#6d28d9' },
+      { id: 'commercial',     name: 'خطة التجاري',       short: 'التجاري',  badge: 'badge-amber',   dot: '#b45309' },
+      { id: 'international',  name: 'خطة الدولي',        short: 'الدولي',   badge: 'badge-cyan',    dot: '#0e7490' },
+      { id: 'sharia',         name: 'مواد كلية الشريعة', short: 'الشريعة',  badge: 'badge-gold',    dot: '#B48A2C' },
+    ];
+
+    // EXACT 40 UNIQUE COURSES (LAW 111 shared between criminal & civil — counted ONCE)
+    const COURSES = [
+      { code: 'LAW 111', name: 'مدخل',             tracks: ['criminal', 'civil'], primaryTrack: 'civil',          prereqs: [] },
+      { code: 'LAW 141', name: 'عقوبات',           tracks: ['criminal'],          primaryTrack: 'criminal',       prereqs: ['LAW 111'] },
+      { code: 'LAW 242', name: 'أشخاص',            tracks: ['criminal'],          primaryTrack: 'criminal',       prereqs: ['LAW 141'] },
+      { code: 'LAW 343', name: 'أموال',            tracks: ['criminal'],          primaryTrack: 'criminal',       prereqs: ['LAW 141'] },
+      { code: 'LAW 445', name: 'تكنو',             tracks: ['criminal'],          primaryTrack: 'criminal',       prereqs: ['LAW 343'] },
+      { code: 'LAW 446', name: 'جزائية',           tracks: ['criminal', 'civil'], primaryTrack: 'criminal',       prereqs: ['LAW 242', 'LAW 343'] },
+
+      { code: 'LAW 161', name: 'إداري',            tracks: ['admin'],             primaryTrack: 'admin',          prereqs: [] },
+      { code: 'LAW 262', name: 'تشريعات',          tracks: ['admin'],             primaryTrack: 'admin',          prereqs: ['LAW 161'] },
+      { code: 'LAW 363', name: 'قضاء',             tracks: ['admin'],             primaryTrack: 'admin',          prereqs: ['LAW 262'] },
+      { code: 'LAW 263', name: 'وظيفة',            tracks: ['admin'],             primaryTrack: 'admin',          prereqs: ['LAW 161'] },
+      { code: 'LAW 271', name: 'مالية',            tracks: ['admin'],             primaryTrack: 'admin',          prereqs: ['LAW 161'] },
+
+      { code: 'LAW 190', name: 'دراسات',           tracks: ['civil'],             primaryTrack: 'civil',          prereqs: ['LAW 111'] },
+      { code: 'LAW 112', name: 'مصادر',            tracks: ['civil'],             primaryTrack: 'civil',          prereqs: ['LAW 111'] },
+      { code: 'LAW 213', name: 'أحكام',            tracks: ['civil'],             primaryTrack: 'civil',          prereqs: ['LAW 112'] },
+      { code: 'LAW 316', name: 'مسماة 1',          tracks: ['civil'],             primaryTrack: 'civil',          prereqs: ['LAW 213'] },
+      { code: 'LAW 414', name: 'مسماة 2',          tracks: ['civil'],             primaryTrack: 'civil',          prereqs: ['LAW 316'] },
+      { code: 'LAW 417', name: 'عينية',            tracks: ['civil'],             primaryTrack: 'civil',          prereqs: ['LAW 316'] },
+      { code: 'LAW 418', name: 'دولي خاص',         tracks: ['civil'],             primaryTrack: 'civil',          prereqs: ['LAW 316'] },
+      { code: 'LAW 419', name: 'تأمين',            tracks: ['civil'],             primaryTrack: 'civil',          prereqs: ['LAW 316'] },
+      { code: 'LAW 427', name: 'ملكية',            tracks: ['civil'],             primaryTrack: 'civil',          prereqs: ['LAW 213'] },
+      { code: 'LAW 315', name: 'عمل',              tracks: ['civil'],             primaryTrack: 'civil',          prereqs: ['LAW 213'] },
+      { code: 'LAW 290', name: 'مناهج',            tracks: ['civil'],             primaryTrack: 'civil',          prereqs: ['LAW 213'] },
+      { code: 'LAW 495', name: 'بحث تخرج',         tracks: ['civil'],             primaryTrack: 'civil',          prereqs: ['LAW 290'] },
+      { code: 'LAW 420', name: 'مدنية',            tracks: ['civil'],             primaryTrack: 'civil',          prereqs: ['LAW 213'] },
+      { code: 'LAW 486', name: 'بينات',            tracks: ['civil'],             primaryTrack: 'civil',          prereqs: ['LAW 420'] },
+      { code: 'LAW 429', name: 'تحكيم',            tracks: ['civil'],             primaryTrack: 'civil',          prereqs: ['LAW 420'] },
+      { code: 'LAW 490', name: 'تطبيقات',          tracks: ['civil'],             primaryTrack: 'civil',          prereqs: ['LAW 420', 'LAW 446'] },
+
+      { code: 'LAW 151', name: 'نظم',              tracks: ['constitutional'],    primaryTrack: 'constitutional', prereqs: [] },
+      { code: 'LAW 252', name: 'نظام',             tracks: ['constitutional'],    primaryTrack: 'constitutional', prereqs: ['LAW 151'] },
+      { code: 'LAW 353', name: 'الحقوق والحريات',  tracks: ['constitutional'],    primaryTrack: 'constitutional', prereqs: ['LAW 252'] },
+
+      { code: 'LAW 121', name: 'تجاري',            tracks: ['commercial'],        primaryTrack: 'commercial',     prereqs: [] },
+      { code: 'LAW 222', name: 'شركات',            tracks: ['commercial'],        primaryTrack: 'commercial',     prereqs: ['LAW 121'] },
+      { code: 'LAW 425', name: 'تجارة',            tracks: ['commercial'],        primaryTrack: 'commercial',     prereqs: ['LAW 222'] },
+      { code: 'LAW 323', name: 'أوراق',            tracks: ['commercial'],        primaryTrack: 'commercial',     prereqs: ['LAW 121'] },
+
+      { code: 'LAW 131', name: 'دولي 1',           tracks: ['international'],     primaryTrack: 'international',  prereqs: [] },
+      { code: 'LAW 232', name: 'دولي 2',           tracks: ['international'],     primaryTrack: 'international',  prereqs: ['LAW 131'] },
+      { code: 'LAW 333', name: 'دولي إنساني',      tracks: ['international'],     primaryTrack: 'international',  prereqs: ['LAW 232'] },
+
+      { code: 'FQH 211', name: 'فقه أحوال',        tracks: ['sharia'],            primaryTrack: 'sharia',         prereqs: [] },
+      { code: 'FQH 311', name: 'تركات',            tracks: ['sharia'],            primaryTrack: 'sharia',         prereqs: [] },
+      { code: 'FQH 231', name: 'أصول فقه',         tracks: ['sharia'],            primaryTrack: 'sharia',         prereqs: [] },
+    ];
+
+    const COURSE_MAP = {};
+    COURSES.forEach((c) => { COURSE_MAP[c.code] = c; });
+    const TRACK_MAP = {};
+    TRACKS.forEach((t) => { TRACK_MAP[t.id] = t; });
+    const getTrack = (id) => TRACK_MAP[id] || TRACKS[0];
+    const getUnlocks = (code) => COURSES.filter((c) => c.prereqs.includes(code));
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#13294B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="سند الحقوق" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2313294B'/%3E%3Cpath d='M32 12v40M16 22h32M16 22l-6 14a6 6 0 0 0 12 0L16 22zm32 0l-6 14a6 6 0 0 0 12 0L48 22zM22 52h20' stroke='%23B48A2C' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2313294B'/%3E%3Cpath d='M32 12v40M16 22h32M16 22l-6 14a6 6 0 0 0 12 0L16 22zm32 0l-6 14a6 6 0 0 0 12 0L48 22zM22 52h20' stroke='%23B48A2C' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <title>سند الحقوق | بوابة طلاب كلية القانون</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
     :root {
       --bg: #f4f6fa;
       --surface: #ffffff;
