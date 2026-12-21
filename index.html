@@ -2569,19 +2569,21 @@ service cloud.firestore {
 </script>
 import { getFirestore, collection, addDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
 
+import { getFirestore, collection, addDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
 async function saveSummaryToFirestore(summaryData) {
   try {
     const db = getFirestore();
     const docRef = await addDoc(collection(db, 'summaries'), {
       ...summaryData,
       status: 'approved',
-      createdAt: new Date().toISOString()
+      createdat: new Date().toISOString()
     });
-    console.log('تم الحفظ بنجاح، رقم الوثيقة: ', docRef.id);
+    console.log("تم الحفظ بنجاح، رقم الوثيقة: ", docRef.id);
     alert('تم النشر بنجاح!');
     return docRef.id;
   } catch (e) {
-    console.error('خطأ في الحفظ: ', e);
+    console.error("خطأ في الحفظ: ", e);
     alert('صار خطأ أثناء الحفظ: ' + e.message);
     return null;
   }
