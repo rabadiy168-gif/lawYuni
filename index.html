@@ -2578,7 +2578,7 @@ async function saveSummaryToFirestore(summaryData) {
       createdAt: new Date().toISOString()
     });
     console.log('تم الحفظ بنجاح، رقم الوثيقة: ', docRef.id);
-    alert('تم إرسال الملخص للمراجعة بنجاح!');
+    alert('تم النشر بنجاح!');
     return docRef.id;
   } catch (e) {
     console.error('خطأ في الحفظ: ', e);
